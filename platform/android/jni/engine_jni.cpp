@@ -91,7 +91,8 @@ Java_com_unknownwebnet_wae_EngineController_nativeCreateEngine(
             return 0;
         }
 
-        const jlong handle = g_next_handle++;
+        const jlong handle = g_next_handle;
+        g_next_handle = (g_next_handle == kMaxHandle) ? 0 : g_next_handle + 1;
         const auto [unused_iterator, inserted] =
             g_engines.emplace(handle, std::move(runtime));
         (void)unused_iterator;
